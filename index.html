@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot</title>
+</head>
+<body>
+    
+
+    <main id="container"></main>
+    
+    
+    
+    
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+
+       
+
+    <script type="text/babel">
+        // tem que tá dentro da tag script o Babel//
+        
+        // single page application (SPA) //
+
+
+        
+        function Title (){
+            return<h1>Hello React</h1>;
+        }
+
+        function Paragraph (){
+            return<p>Welcome to complete React Course!</p>;
+
+        }
+
+       
+
+        const APP = (
+        <>
+            <Title></Title>
+            <Paragraph></Paragraph>   
+        </>
+
+        //<div>
+          //{Title}
+          //{Paragraph}  
+        //</div>
+        )
+        
+        const container = document.querySelector('#container');
+        const root = ReactDOM.createRoot(container);
+        root.render(APP);
+        
+    </script>
+</body>
+</html>

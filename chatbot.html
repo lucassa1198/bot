@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot</title>
+</head>
+<body>
+    
+
+
+
+
+
+
+
+     <main id="container"></main>
+
+     
+    
+    
+    
+    
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+
+       
+
+    <script type="text/babel">
+        function ChatInput(){
+            return(
+            <div>
+                <input type="text" placeholder="Envie sua mensagem para o bot" size='30'/>
+                <button>Enviar</button>
+            </div>
+            );
+
+
+        };
+
+        function ChatMessage({message, sender}) {
+           
+            
+           
+        
+
+            //if(sender === 'robot'){
+               // return(
+                   // <div> 
+            //            <img src="./assets/robot.png" width="50"/>
+            //             {message}
+            //         </div>
+            //     )
+            // }
+         
+            
+            return(
+                <div>
+                    {sender=== 'robot' && <img src="./assets/robot.png" width="50"/>}
+                    {message}
+                    {sender=== 'user' && <img src="./assets/user.png" width="50"/>}
+                </div>
+            );
+
+        };
+
+        
+
+
+        function APP(){
+            return(
+            <>
+                <ChatInput/>
+                <ChatMessage message="Hello!" sender="user"/>
+                <ChatMessage message="Olá! Como posso lhe ajudar?" sender="robot"/>
+                <ChatMessage message="Qual a data de Hoje?" sender="user"/>
+                <ChatMessage message="Hoje é 25 de Setembro" sender="robot"/>
+               
+            </>    
+
+            )
+        }
+
+
+
+
+        const container = document.querySelector('#container');
+        const root = ReactDOM.createRoot(container);
+        root.render(<APP/>);
+
+    </script>
+</body>
+</html>
